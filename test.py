@@ -7,6 +7,7 @@ import  time
 
 cap = cv2.VideoCapture(0)
 detector = HandDetector(maxHands=2)
+# entering the classification module we created by training model on ourhand gesture
 classifier = Classifier("Model/keras_model.h5", "Model/labels.txt")
 offset = 30
 imagesize = 300
@@ -18,7 +19,7 @@ lables = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", 
 
 while True:
     success, img = cap.read()
-    imageOutput = img.copy()
+    imageOutput = img.copy() # we draw labels on this since final image cant be edited for labels else all dots of hands gets disabled and gives wrong prediction
     hands, img = detector.findHands(img)
     if hands:
         hands = hands[0]
@@ -51,7 +52,7 @@ while True:
             image_defined[hGap: hCal + hGap, :] = imageResize
             prediction, index = classifier.getPrediction(image_defined)
 
-        cv2.putText(imageOutput,lables[index],(x,y-20),cv2.FONT_HERSHEY_COMPLEX, 2, (255, 0, 255), 1)
+        cv2.putText(imageOutput,lables[index],(x,y-20),cv2.FONT_HERSHEY_COMPLEX, 2, (255, 0, 255), 1) # giving lables via use of index from prediction and match with labels list
 
         cv2.imshow("ImageCroped", imgCrop)
         cv2.imshow("Imagedefined",image_defined)
